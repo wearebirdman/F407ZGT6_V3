@@ -115,8 +115,15 @@
 #define CHECKSUM_CHECK_ICMP6 0
 /*-----------------------------------------------------------------------------*/
 /* USER CODE BEGIN 1 */
-/* 开启接收超时支持：Net_Task 依赖 netconn_set_recvtimeout 周期返回以推送按键事件 */
+/* 开启接收超时支持：Net_Task / Remote 依赖 netconn_set_recvtimeout 周期返回以推送事件 */
 #define LWIP_SO_RCVTIMEO 1
+
+/* 投屏服务调优：提高单包有效载荷与接收窗口以提升图块流吞吐 */
+#define TCP_MSS 1460
+#define TCP_WND (4 * TCP_MSS)
+/* Net_Task(5000) 与 Remote(5001) 两个 TCP 服务并存，netbuf/netconn 数量留足余量 */
+#define MEMP_NUM_NETBUF 8
+#define MEMP_NUM_NETCONN 8
 /* USER CODE END 1 */
 
 #ifdef __cplusplus

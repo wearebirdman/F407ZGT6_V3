@@ -55,7 +55,7 @@ static uint8_t Touch_CalGetPoint(uint16_t px, uint16_t py, uint16_t *raw_x, uint
     return 1;
 }
 
-/* 首次校准：无有效校准参数时引导用户点 4 个角点，成功后存 EEPROM（须在 LVGL 启动前调用） */
+/* 首次校准：无有效校准参数时引导用户点 4 个角点，成功后存 EEPROM（须在显示服务启动前调用） */
 void Touch_TaskCalibrate(void)
 {
     TouchCal_t cal;
@@ -97,11 +97,11 @@ void Touch_Proc(void *argument)
 #endif
     Touch_Init(); /* 内部加载 EEPROM 校准参数（未校准过则输出原始 AD 值） */
 
-    /* 等 LCD 初始化完成：首次校准要独占屏幕与触摸，必须在 LVGL 启动前完成 */
+    /* 等 LCD 初始化完成：首次校准要独占屏幕与触摸，必须在显示服务启动前完成 */
     while (!g_LcdReady)
         osDelay(10);
     Touch_TaskCalibrate();
-    g_TouchReady = 1; /* 通知 LCD 任务可以启动 LVGL 了 */
+    g_TouchReady = 1; /* 通知 LCD 任务可以启动显示服务了 */
 
     for (;;)
     {

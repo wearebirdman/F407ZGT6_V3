@@ -51,6 +51,7 @@ targets:
         - APP/led
         - APP/lvgl
         - APP/net
+        - APP/remote
         - APP/touch
         - APP/uart
         - LWIP/App
