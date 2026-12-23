@@ -53,8 +53,6 @@
 #define MEM_SIZE 16384
 /*----- Default Value for PBUF_POOL_BUFSIZE: 592 ---*/
 #define PBUF_POOL_BUFSIZE 1536
-/*----- Default Value for PBUF_POOL_SIZE: 16 ---（RX 走 ethernetif 零拷贝池，PBUF_POOL 仅作发送/辅助，8 个够用，省 ~12KB RAM）*/
-#define PBUF_POOL_SIZE 8
 /*----- Value in opt.h for LWIP_ETHERNET: LWIP_ARP || PPPOE_SUPPORT -*/
 #define LWIP_ETHERNET 1
 /*----- Value in opt.h for LWIP_DNS_SECURE: (LWIP_DNS_SECURE_RAND_XID | LWIP_DNS_SECURE_NO_MULTIPLE_OUTSTANDING | LWIP_DNS_SECURE_RAND_SRC_PORT) -*/
@@ -70,7 +68,7 @@
 /*----- Value in opt.h for LWIP_NETIF_LINK_CALLBACK: 0 -----*/
 #define LWIP_NETIF_LINK_CALLBACK 1
 /*----- Value in opt.h for TCPIP_THREAD_STACKSIZE: 0 -----*/
-#define TCPIP_THREAD_STACKSIZE 2048
+#define TCPIP_THREAD_STACKSIZE 1024
 /*----- Value in opt.h for TCPIP_THREAD_PRIO: 1 -----*/
 #define TCPIP_THREAD_PRIO 24
 /*----- Value in opt.h for TCPIP_MBOX_SIZE: 0 -----*/
@@ -115,14 +113,7 @@
 #define CHECKSUM_CHECK_ICMP6 0
 /*-----------------------------------------------------------------------------*/
 /* USER CODE BEGIN 1 */
-/* 投屏服务使用 netconn 接收超时周期返回，便于在无帧数据时也能推送触摸事件 */
-#define LWIP_SO_RCVTIMEO 1
 
-/* 提高单包有效载荷，扩大接收窗口以提升吞吐（RX 使用 ethernetif 零拷贝缓冲池） */
-#define TCP_MSS 1460
-#define TCP_WND (4 * TCP_MSS)
-/* netconn 接收路径每个待处理数据块占一个 netbuf，适当增大避免突发时分配失败 */
-#define MEMP_NUM_NETBUF 8
 /* USER CODE END 1 */
 
 #ifdef __cplusplus
